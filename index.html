@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Explorateur de profils GitHub</title>
+        <link rel="stylesheet" href="./src/style.css" />
+    </head>
+    <body>
+        <header class="entete">
+            <h1>Explorateur de profils GitHub</h1>
+            <form id="form-recherche" class="recherche" role="search">
+                <label for="champ-pseudo">Nom d'utilisateur GitHub</label>
+                <div class="recherche-ligne">
+                    <input
+                        type="search"
+                        id="champ-pseudo"
+                        placeholder="Par exemple : octocat"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                    />
+                    <button type="submit" class="bouton bouton-principal">
+                        Rechercher
+                    </button>
+                </div>
+            </form>
+        </header>
+
+        <main class="page">
+            <section class="historique" aria-labelledby="historique-titre">
+                <h2 id="historique-titre">Dernières recherches</h2>
+                <ul id="zone-historique" class="liste-historique"></ul>
+            </section>
+
+            <!-- Messages : chargement, erreurs (lus par les lecteurs d'écran) -->
+            <p id="zone-etat" class="etat" role="status"></p>
+
+            <div class="colonnes">
+                <section
+                    id="zone-profil"
+                    class="profil"
+                    aria-labelledby="profil-titre"
+                    hidden
+                ></section>
+
+                <section
+                    id="zone-depots"
+                    class="depots"
+                    aria-labelledby="depots-titre"
+                    hidden
+                >
+                    <div class="depots-entete">
+                        <h2 id="depots-titre">Dépôts publics</h2>
+                        <div>
+                            <label for="choix-tri">Trier par</label>
+                            <select id="choix-tri">
+                                <option value="etoiles">
+                                    étoiles (les plus suivis d'abord)
+                                </option>
+                                <option value="date">
+                                    mise à jour (la plus récente d'abord)
+                                </option>
+                                <option value="nom">nom (de A à Z)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <ul id="liste-depots" class="liste-depots"></ul>
+                </section>
+            </div>
+        </main>
+
+        <footer class="pied">
+            <p>Données publiques de l'API GitHub. Projet pédagogique.</p>
+        </footer>
+
+        <script type="module" src="./src/app.js"></script>
+    </body>
+</html>
