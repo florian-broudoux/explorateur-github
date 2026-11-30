@@ -1,5 +1,6 @@
 // Fonction importé
 import { chargerProfil } from "./api";
+import { afficherProfil } from "./dom";
 
 // Selection d'élements html
 const formRecherche = document.querySelector(`#form-recherche`);
@@ -10,7 +11,7 @@ formRecherche.addEventListener("submit", async(event) => {
   event.preventDefault();
   try {
     const profil = await chargerProfil(champPseudo.value.trim());
-    console.log(profil);
+    afficherProfil(profil);
   } catch (erreur) {
     console.error(erreur.message);
   }
