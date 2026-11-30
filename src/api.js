@@ -19,5 +19,22 @@ export function chargerProfil(pseudo) {
             throw new Error("Utilisateur introuvable");
         }
     }
-    return lireJSON(`https://api.github.com/users/${encodeURIComponent(pseudo)}`);
+    return lireJSON(
+        `https://api.github.com/users/${encodeURIComponent(pseudo)}`,
+    );
+}
+
+export function chargerDepots(pseudo) {
+    if (MODE_DEMO) {
+        if (pseudo === "octocat") {
+            console.log("test ok");
+            return lireJSON(`./donnees/octocat-repos.json`);
+        } else {
+            console.log("test erreur");
+            throw new Error("Utilisateur introuvable");
+        }
+    }
+    return lireJSON(
+        `https://api.github.com/users/${encodeURIComponent(pseudo)}/repos?per_page=100)`,
+    );
 }
