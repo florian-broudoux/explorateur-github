@@ -1,8 +1,11 @@
+import { chargerHistorique } from "./historique";
+
 // Selection d'élements HTML
 const zoneProfil = document.querySelector("#zone-profil");
 const zoneEtat = document.querySelector("#zone-etat");
 const listeDepots = document.querySelector("#liste-depots");
 const zoneDepots = document.querySelector("#zone-depots");
+const zoneHistorique = document.querySelector("#zone-historique");
 
 //3 fonction pour afficher message, chargement, erreur
 
@@ -158,4 +161,30 @@ export function afficherDepots(depots) {
         listeDepots.append(creerDepot(depot));
     });
     zoneDepots.hidden = false;
+}
+
+// Fonction pour afficher les dernieres recherches
+export function afficherHistorique() {
+    const historique = chargerHistorique();
+    zoneHistorique.replaceChildren();
+
+    if (historique.length === 0) {
+        const vide = document.createElement("li");
+        vide.className = "vide";
+        vide.textContent = "L'historique est vide";
+        zoneHistorique.append(vide);
+        return
+    }
+
+    historique.forEach((pseudo) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-historique";
+        btn.dataset.pseudo = pseudo;
+        btn.textContent = pseudo;
+        btn.setAttribute("aria-label", `Voir le profil de ${pseudo}`);
+    
+
+        zoneHistorique.append(btn);
+    })
 }

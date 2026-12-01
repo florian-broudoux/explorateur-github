@@ -4,16 +4,20 @@ import {
     afficherChargement,
     afficherDepots,
     afficherErreur,
+    afficherHistorique,
     afficherMessage,
     afficherProfil,
 } from "./dom";
+import { ajouterAHistorique, chargerHistorique, sauvegarderHistorique } from "./historique";
 
 // Selection d'élements html
 const formRecherche = document.querySelector(`#form-recherche`);
 const champPseudo = document.querySelector(`#champ-pseudo`);
 const choixTri = document.querySelector("#choix-tri");
+const zoneHistorique = document.querySelector("#zone-historique");
 
 let depotsCourants = [];
+let historique = chargerHistorique();
 
 // Fonction pour trier par etoiles, date, ou nom
 function trierDepots(depots, critere) {
@@ -33,10 +37,8 @@ function afficherDepotsTries() {
     afficherDepots(trierDepots(depotsCourants, choixTri.value));
 }
 
-// Evenement à l'envoi du formulaire => Charge le profil ou message d'erreur
-formRecherche.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const pseudo = champPseudo.value.trim();
+async function rechercher(texte) {
+    const pseudo = texte.trim();
     afficherChargement("Chargement du profil");
     try {
         const [profil, depots] = await Promise.all([
@@ -47,15 +49,35 @@ formRecherche.addEventListener("submit", async (event) => {
         afficherProfil(profil);
         afficherMessage(`Profil de ${profil.login}`);
         afficherDepotsTries();
+        historique = ajouterAHistorique(historique, profil.login);
+        sauvegarderHistorique(historique);
+        afficherHistorique();
     } catch (erreur) {
+        depotsCourants = [];
         afficherErreur(erreur.message);
     }
+}
+
+// Evenement à l'envoi du formulaire => Charge le profil ou message d'erreur
+formRecherche.addEventListener("submit", (event) => {
+    event.preventDefault();
+    rechercher(champPseudo.value);    
 });
 
 // Evenement sur le changement de tri
 choixTri.addEventListener("change", afficherDepotsTries);
 
+// Evenement sur le clic dans les boutons de l'historique
+zoneHistorique.addEventListener("click", (event) => {
+    const bouton = event.target.closest("button[data-pseudo]");
+    if (bouton) {
+        champPseudo.value = bouton.dataset.pseudo;
+        rechercher(bouton.dataset.pseudo);
+    }
+});
+
 // Démarrage
 afficherMessage(
     "Veuillez saisir un nom d'utilisateur Github, puis lancez la recherche",
 );
+afficherHistorique();
