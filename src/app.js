@@ -7,6 +7,7 @@ import {
     afficherHistorique,
     afficherMessage,
     afficherProfil,
+    viderResultats,
 } from "./dom";
 import { ajouterAHistorique, chargerHistorique, sauvegarderHistorique } from "./historique";
 
@@ -39,6 +40,7 @@ function afficherDepotsTries() {
 
 async function rechercher(texte) {
     const pseudo = texte.trim();
+    viderResultats();
     afficherChargement("Chargement du profil");
     try {
         const [profil, depots] = await Promise.all([
@@ -54,6 +56,7 @@ async function rechercher(texte) {
         afficherHistorique();
     } catch (erreur) {
         depotsCourants = [];
+        viderResultats();
         afficherErreur(erreur.message);
     }
 }

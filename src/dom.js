@@ -7,6 +7,11 @@ const listeDepots = document.querySelector("#liste-depots");
 const zoneDepots = document.querySelector("#zone-depots");
 const zoneHistorique = document.querySelector("#zone-historique");
 
+// Afficher la date dans le bon format
+function formaterDate(dateISO) {
+    return new Date(dateISO).toLocaleDateString("fr-FR");
+}
+
 //3 fonction pour afficher message, chargement, erreur
 
 export function afficherMessage(texte) {
@@ -24,6 +29,14 @@ export function afficherErreur(texte) {
     zoneEtat.classList.add("erreur");
     zoneEtat.classList.remove("chargement");
     zoneEtat.textContent = texte;
+}
+
+// Masquer le précédent résultat à chaque nouvelle recherche
+export function viderResultats() {
+    zoneProfil.hidden = true;
+    zoneProfil.replaceChildren();
+    zoneDepots.hidden = true;
+    listeDepots.replaceChildren();
 }
 
 // Fonction pour afficher le profil recherché
@@ -139,7 +152,7 @@ function creerDepot({
     nbEtoiles.textContent = `★ ${etoiles}`;
 
     const maj = document.createElement("li");
-    maj.textContent = `Mis à jour le ${miseAJour}`;
+    maj.textContent = `Mis à jour le ${formaterDate(miseAJour)}`;
 
     // Assemblage des éléments
     titre.append(lien);
@@ -173,7 +186,7 @@ export function afficherHistorique() {
         vide.className = "vide";
         vide.textContent = "L'historique est vide";
         zoneHistorique.append(vide);
-        return
+        return;
     }
 
     historique.forEach((pseudo) => {
@@ -183,8 +196,7 @@ export function afficherHistorique() {
         btn.dataset.pseudo = pseudo;
         btn.textContent = pseudo;
         btn.setAttribute("aria-label", `Voir le profil de ${pseudo}`);
-    
 
         zoneHistorique.append(btn);
-    })
+    });
 }

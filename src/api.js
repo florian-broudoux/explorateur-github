@@ -33,7 +33,7 @@ export function chargerProfil(pseudo) {
         `https://api.github.com/users/${encodeURIComponent(pseudo)}`,
     );
 }
-
+// Charge les depots dans le fichier donnees ou dans l'API
 export function chargerDepots(pseudo) {
     if (MODE_DEMO) {
         if (pseudo === "octocat") {
@@ -47,6 +47,7 @@ export function chargerDepots(pseudo) {
     );
 }
 
+// Permet d'avoir l'heure à laquelle les requêtes ne sont plus bloqués
 function heureDeDeblocage(reponse) {
     const reset = Number(reponse.headers.get("X-RateLimit-Reset"));
     if (!reset) {
@@ -58,6 +59,7 @@ function heureDeDeblocage(reponse) {
     });
 }
 
+// Permet de gerer differents messages d'erreurs
 function messageErreurHTTP(reponse) {
     const statut = reponse.status;
     const limiteAtteinte = reponse.headers.get("X-RateLimit-Remaining") === "0";
