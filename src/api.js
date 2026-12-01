@@ -1,5 +1,5 @@
 // Mode démo pour ne pas atteindre la limite des requêtes
-const MODE_DEMO = true;
+const MODE_DEMO = false;
 
 // fonction commune pour lire du JSON
 async function lireJSON(adresse) {
